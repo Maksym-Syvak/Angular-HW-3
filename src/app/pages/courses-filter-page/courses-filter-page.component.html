@@ -1,0 +1,46 @@
+<section class="courses-page">
+  <header class="courses-page__header">
+    <h1>Курси</h1>
+    <p>Комбінований фільтр за назвою та категорією через combineLatest</p>
+  </header>
+
+  <div class="filters">
+    <label class="filter-field" for="course-search">
+      <span class="filter-field__label">Пошук за назвою</span>
+      <input
+        id="course-search"
+        type="search"
+        placeholder="Введіть назву курсу..."
+        [formControl]="searchControl"
+      />
+    </label>
+
+    <label class="filter-field" for="course-category">
+      <span class="filter-field__label">Категорія</span>
+      <select id="course-category" [formControl]="categoryControl">
+        <option value="">Усі категорії</option>
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (filteredCourses$ | async; as courses) {
+    @if (courses.length) {
+      <ul class="course-list">
+        @for (course of courses; track course.id) {
+          <li class="course-card">
+            <h2 class="course-card__title">{{ course.title }}</h2>
+            <p class="course-card__meta">
+              <span>{{ course.category }}</span>
+              <span>{{ course.duration }} год.</span>
+            </p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="courses-page__empty">Курсів за обраними фільтрами не знайдено.</p>
+    }
+  }
+</section>
